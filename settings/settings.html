@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水印消失器 - 设置</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🎯</div>
+                    <div class="title-section">
+                        <h1>水印消失器</h1>
+                        <p class="version">版本 2.0</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="saveBtn" class="btn btn-primary">
+                        <span class="btn-icon">💾</span>
+                        保存设置
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 欢迎消息（仅首次安装显示） -->
+        <div id="welcomeMessage" class="welcome-message hidden">
+            <div class="welcome-content">
+                <div class="welcome-icon">🎉</div>
+                <h2>欢迎使用水印消失器！</h2>
+                <p>感谢您安装水印消失器。在开始使用之前，请先配置您的API Key。</p>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- API 配置区域 -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">🔑</span>
+                        API 配置
+                    </h2>
+                    <p class="section-desc">配置佐塘图片去水印API，这是使用本扩展的必要步骤</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiKey" class="form-label">
+                        API Key
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="apiKey" 
+                            class="form-input" 
+                            placeholder="请输入您的API Key"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="toggleApiKey" class="input-btn" title="显示/隐藏API Key">
+                            👁️
+                        </button>
+                    </div>
+                    <div class="form-help">
+                        <p>您可以在 <a href="https://techsz.aoscdn.com" target="_blank" rel="noopener">佐塘官网</a> 注册并获取API Key。</p>
+                        <p>API Key将安全存储在本地，不会上传到任何服务器。</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="button" id="testApiBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🧪</span>
+                        测试 API 连接
+                    </button>
+                    <div id="apiTestResult" class="test-result hidden"></div>
+                </div>
+            </section>
+
+            <!-- 处理设置区域 -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">⚙️</span>
+                        处理设置
+                    </h2>
+                    <p class="section-desc">自定义图片处理和下载选项</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxImageSize" class="form-label">最大图片大小限制</label>
+                    <div class="input-group">
+                        <input 
+                            type="number" 
+                            id="maxImageSize" 
+                            class="form-input" 
+                            min="1" 
+                            max="50" 
+                            step="1"
+                            value="10"
+                        >
+                        <span class="input-suffix">MB</span>
+                    </div>
+                    <div class="form-help">
+                        <p>超过此大小的图片将被跳过处理</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="downloadQuality" class="form-label">下载质量</label>
+                    <select id="downloadQuality" class="form-select">
+                        <option value="original">原始质量</option>
+                        <option value="high">高质量 (90%)</option>
+                        <option value="medium">中等质量 (70%)</option>
+                        <option value="low">低质量 (50%)</option>
+                    </select>
+                    <div class="form-help">
+                        <p>较低的质量可以减少文件大小，但可能影响图片清晰度</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据管理区域 -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">🗂️</span>
+                        数据管理
+                    </h2>
+                    <p class="section-desc">管理处理结果和存储选项</p>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="autoCleanResults" class="checkbox-input">
+                        <label for="autoCleanResults" class="checkbox-label">
+                            <span class="checkbox-mark"></span>
+                            自动清理过期结果
+                        </label>
+                    </div>
+                    <div class="form-help">
+                        <p>自动删除超过指定天数的处理结果</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resultRetentionDays" class="form-label">结果保留天数</label>
+                    <div class="input-group">
+                        <input 
+                            type="number" 
+                            id="resultRetentionDays" 
+                            class="form-input" 
+                            min="1" 
+                            max="365" 
+                            step="1"
+                            value="7"
+                        >
+                        <span class="input-suffix">天</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="data-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">已处理图片:</span>
+                            <span id="processedCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">存储空间使用:</span>
+                            <span id="storageUsage" class="stat-value">计算中...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="button" id="clearDataBtn" class="btn btn-danger">
+                        <span class="btn-icon">🗑️</span>
+                        清空所有数据
+                    </button>
+                </div>
+            </section>
+
+            <!-- 界面设置区域 -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">🎨</span>
+                        界面设置
+                    </h2>
+                    <p class="section-desc">个性化界面外观和行为</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="theme" class="form-label">主题模式</label>
+                    <select id="theme" class="form-select">
+                        <option value="auto">跟随系统</option>
+                        <option value="light">浅色模式</option>
+                        <option value="dark">深色模式</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language" class="form-label">界面语言</label>
+                    <select id="language" class="form-select">
+                        <option value="zh-CN">简体中文</option>
+                        <option value="en-US">English</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 关于区域 -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">ℹ️</span>
+                        关于
+                    </h2>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-item">
+                        <strong>版本:</strong> 2.0
+                    </div>
+                    <div class="about-item">
+                        <strong>开发者:</strong> Developed by Ming
+                    </div>
+                    <div class="about-item">
+                        <strong>许可证:</strong> MIT License
+                    </div>
+                    <div class="about-item">
+                        <strong>更新日期:</strong> <span id="updateDate">2024-01-01</span>
+                    </div>
+                </div>
+
+                <div class="about-links">
+                    <a href="https://github.com/your-repo" target="_blank" rel="noopener" class="about-link">
+                        <span class="link-icon">📚</span>
+                        使用文档
+                    </a>
+                    <a href="https://github.com/your-repo/issues" target="_blank" rel="noopener" class="about-link">
+                        <span class="link-icon">🐛</span>
+                        反馈问题
+                    </a>
+                    <a href="https://techsz.aoscdn.com" target="_blank" rel="noopener" class="about-link">
+                        <span class="link-icon">🔗</span>
+                        API官网
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部区域 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Developed by Ming. 保留所有权利.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">隐私政策</a>
+                    <a href="#" class="footer-link">使用条款</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 状态提示 -->
+    <div id="statusToast" class="toast hidden">
+        <div class="toast-content">
+            <span class="toast-icon"></span>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div id="confirmDialog" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="confirmTitle">确认操作</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">您确定要执行此操作吗？</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmCancel" class="btn btn-secondary">取消</button>
+                <button id="confirmOk" class="btn btn-danger">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html> 

@@ -1,0 +1,428 @@
+/**
+ * 水印消失器 - Content Script 样式
+ * 用于图片选择界面的样式定义
+ */
+
+/* 状态栏样式 */
+#watermark-remover-status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999999;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wmr-status-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.wmr-status-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.wmr-icon {
+    font-size: 18px;
+}
+
+.wmr-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.wmr-count {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.wmr-status-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* 按钮样式 */
+.wmr-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wmr-btn-primary {
+    background: #28a745;
+    color: white;
+}
+
+.wmr-btn-primary:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.wmr-btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.wmr-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* 遮罩层样式 */
+#watermark-remover-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999998;
+    background: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    backdrop-filter: blur(1px);
+}
+
+.wmr-overlay-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wmr-help-text {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 24px 32px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: opacity 0.5s ease;
+}
+
+.wmr-help-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.wmr-help-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+}
+
+/* 图片高亮样式 */
+.wmr-image-selectable {
+    outline: 2px dashed rgba(102, 126, 234, 0.6) !important;
+    outline-offset: 2px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+.wmr-image-selectable::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: rgba(102, 126, 234, 0.1);
+    pointer-events: none;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.wmr-image-hover {
+    outline: 3px solid rgba(102, 126, 234, 0.8) !important;
+    outline-offset: 2px !important;
+    cursor: pointer !important;
+    transform: scale(1.02) !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3) !important;
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+.wmr-image-hover::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    background: rgba(102, 126, 234, 0.2);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 4px;
+}
+
+.wmr-image-selected {
+    outline: 4px solid #28a745 !important;
+    outline-offset: 2px !important;
+    cursor: pointer !important;
+    transform: scale(1.05) !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 6px 25px rgba(40, 167, 69, 0.4) !important;
+    z-index: 20 !important;
+    position: relative !important;
+}
+
+.wmr-image-selected::before {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 30;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+    border: 2px solid white;
+}
+
+.wmr-image-selected::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    background: rgba(40, 167, 69, 0.15);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 8px;
+    border: 2px solid rgba(40, 167, 69, 0.3);
+}
+
+/* 针对背景图片元素的特殊处理 */
+[style*="background-image"].wmr-image-selectable,
+[style*="background-image"].wmr-image-hover,
+[style*="background-image"].wmr-image-selected {
+    position: relative !important;
+}
+
+/* 防止高亮样式被其他样式覆盖 */
+.wmr-image-selectable,
+.wmr-image-hover,
+.wmr-image-selected {
+    box-sizing: border-box !important;
+}
+
+/* 已确认图片样式 */
+.wmr-image-confirmed {
+    outline: 3px solid #2196f3 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3) !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.wmr-image-confirmed::after {
+    content: "✓" !important;
+    position: absolute !important;
+    top: 5px !important;
+    right: 5px !important;
+    background: #2196f3 !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    z-index: 999999 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2) !important;
+}
+
+/* 鼠标样式 */
+.wmr-image-selectable,
+.wmr-image-hover,
+.wmr-image-selected {
+    cursor: pointer !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .wmr-status-content {
+        padding: 10px 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .wmr-status-left {
+        gap: 12px;
+    }
+    
+    .wmr-title {
+        font-size: 14px;
+    }
+    
+    .wmr-count {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+    
+    .wmr-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .wmr-help-text {
+        padding: 20px 24px;
+        margin: 20px;
+        max-width: calc(100vw - 40px);
+    }
+    
+    .wmr-help-title {
+        font-size: 16px;
+    }
+    
+    .wmr-help-desc {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wmr-status-content {
+        padding: 8px 12px;
+    }
+    
+    .wmr-status-left {
+        gap: 8px;
+        font-size: 12px;
+    }
+    
+    .wmr-title {
+        font-size: 13px;
+    }
+    
+    .wmr-help-text {
+        padding: 16px 20px;
+        margin: 16px;
+    }
+    
+    .wmr-help-title {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+    
+    .wmr-help-desc {
+        font-size: 12px;
+    }
+}
+
+/* 动画效果 */
+@keyframes wmr-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+@keyframes wmr-selected-pulse {
+    0% {
+        box-shadow: 0 6px 25px rgba(40, 167, 69, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(40, 167, 69, 0.6);
+    }
+    100% {
+        box-shadow: 0 6px 25px rgba(40, 167, 69, 0.4);
+    }
+}
+
+.wmr-image-selected {
+    animation: wmr-selected-pulse 2s ease-in-out infinite;
+}
+
+/* 确保状态栏在所有元素之上 */
+#watermark-remover-status-bar {
+    z-index: 2147483647 !important;
+}
+
+#watermark-remover-overlay {
+    z-index: 2147483646 !important;
+}
+
+/* 禁用页面滚动时的状态栏影响 */
+body.wmr-selecting {
+    position: relative;
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+    .wmr-image-selectable {
+        outline-color: #000 !important;
+        outline-width: 3px !important;
+    }
+    
+    .wmr-image-hover {
+        outline-color: #0066cc !important;
+        outline-width: 4px !important;
+    }
+    
+    .wmr-image-selected {
+        outline-color: #008000 !important;
+        outline-width: 5px !important;
+    }
+}
+
+/* 减少动画模式支持 */
+@media (prefers-reduced-motion: reduce) {
+    .wmr-image-selectable,
+    .wmr-image-hover,
+    .wmr-image-selected,
+    .wmr-btn,
+    .wmr-help-text {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+} 
